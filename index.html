@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Color Swatch Viewer</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    #swatch { width: 100px; height: 100px; margin: 20px auto; border: 1px solid #ccc; }
+    input { padding: 8px; font-size: 16px; width: 200px; }
+    button { padding: 8px 12px; font-size: 16px; margin-left: 10px; }
+  </style>
+</head>
+<body>
+
+  <h2>Enter a Color (Hex or RGBA)</h2>
+  <input type="text" id="colorInput" placeholder="#fdab33 or rgba(0.2,0.6,0.8,0.7)">
+  <button onclick="updateSwatch()">Show Swatch</button>
+
+  <div id="swatch"></div>
+  <p id="label"></p>
+
+  <script>
+    function updateSwatch() {
+      const input = document.getElementById('colorInput').value.trim();
+      const swatch = document.getElementById('swatch');
+      const label = document.getElementById('label');
+
+      try {
+        swatch.style.backgroundColor = input;
+        label.textContent = input;
+      } catch (e) {
+        label.textContent = "Invalid color format!";
+        swatch.style.backgroundColor = "transparent";
+      }
+    }
+  </script>
+
+</body>
+</html>
